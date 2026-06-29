@@ -1,0 +1,33 @@
+/* Love-themed background */
+body {
+  background: linear-gradient(135deg,#fff0f6 0%, #ffe6f0 50%, #ffd1e6 100%);
+  min-height: 100vh;
+  position: relative;
+  color: #3b2b2b;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'><path fill='%23ff7aa2' d='M12 21s-8-5.9-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 5.1-8 11-8 11z'/></svg>");
+  background-repeat: repeat;
+  background-position: 0 0;
+  opacity: 0.06;
+  transform: rotate(12deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container { position: relative; z-index: 1; }
+
+.card { background: rgba(255,255,255,0.9); }
+
+.navbar { background: rgba(255,255,255,0.85); z-index:2 }
+
+/* Heart accent for titles */
+.card-title::before {
+  content: '❤ ';
+  color: #ff4d80;
+}

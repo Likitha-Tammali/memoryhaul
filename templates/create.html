@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Create Content</h2>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input class="form-control" name="title">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">View Password (share this with users who should access the content)</label>
+      <input class="form-control" name="view_password" type="password" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Body</label>
+      <textarea class="form-control" name="body" rows="6"></textarea>
+    </div>
+    <button class="btn btn-success">Create & Generate QR</button>
+  </form>
+{% endblock %}

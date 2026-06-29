@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Content Created</h2>
+  <p>QR image (points to the protected content URL):</p>
+  <img src="{{ qr_url }}" alt="QR code">
+  <p>Direct URL (requires login): <a href="{{ view_url }}">{{ view_url }}</a></p>
+{% endblock %}

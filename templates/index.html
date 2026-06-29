@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Welcome</h1>
+  {% if user %}
+   
+    <ul>
+      {% for c in contents %}
+        <li>
+          <strong>{{ c['title'] or 'Untitled' }}</strong>
+          &mdash; <a href="{{ url_for('content_created', cid=c['id']) }}">Open</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('register') }}">register</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Dashboard - {{ user['username'] }}</h2>
+  <a class="btn btn-success mb-3" href="{{ url_for('create') }}">Create New</a>
+  <table class="table">
+    <thead><tr><th>Title</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for c in contents %}
+      <tr>
+        <td>{{ c['title'] or 'Untitled' }}</td>
+        <td>
+          <a class="btn btn-sm btn-primary" href="{{ url_for('content_created', cid=c['id']) }}">View QR</a>
+          <a class="btn btn-sm btn-secondary" href="{{ url_for('regenerate_qr', cid=c['id']) }}">Regenerate QR</a>
+          <form method="post" action="{{ url_for('delete_content', cid=c['id']) }}" style="display:inline">
+            <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
